@@ -61,7 +61,7 @@ def conexion():#Se crea la funcion para la conexion
         #Try para la conexión
         print('Intentando conectar a la base de datos...')
         try:
-            conexion= pyodbc.connect('DRIVER={SQL server};SERVER='+server+';DATABASE='+base+';UID='+user+';PWD='+Pass+';Timeout='+TiempoEspera+';')
+            conexion= pyodbc.connect('DRIVER={SQL server};SERVER='+server+';DATABASE='+base+';UID='+user+';PWD='+Pass+';Timeout='+TiempoEspera+';Encrypt=yes;TrustServerCertificate=yes;')
             print('Conexion exitosa')
             cursor=conexion.cursor()
             ConeError=0
