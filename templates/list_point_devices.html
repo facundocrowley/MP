@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Dispositivos Point Vinculados</h2>
+
+    {% if message %}
+        <div class="alert alert-{{ message_type }} text-center">{{ message }}</div>
+    {% endif %}
+
+    <table class="table table-bordered table-hover table-striped align-middle text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>ID del dispositivo</th>
+                <th>Store ID</th>
+                <th>POS externo</th>
+                <th>Modo de operación</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            {% for device in devices %}
+            <tr>
+                <td>{{ device["id"] }}</td>
+                <td>{{ device["store_id"] }}</td>
+                <td>{{ device["external_pos_id"] }}</td>
+                <td>{{ device["operating_mode"] }}</td>
+                <td>
+                    {% if device["operating_mode"] == 'PDV' %}
+                    <form action="/cambiar-modo" method="post">
+                        <input type="hidden" name="device_id" value="{{ device['id'] }}">
+                        <input type="hidden" name="cliente_id" value="{{ device['cliente_id'] }}">
+                        <input type="hidden" name="nuevo_modo" value="STANDALONE">
+                        <button type="submit" class="btn btn-warning btn-sm">Pasar a STANDALONE</button>
+                    </form>
+                {% else %}
+                    <form action="/cambiar-modo" method="post">
+                        <input type="hidden" name="device_id" value="{{ device['id'] }}">
+                        <input type="hidden" name="cliente_id" value="{{ device['cliente_id'] }}">
+                        <input type="hidden" name="nuevo_modo" value="PDV">
+                        <button type="submit" class="btn btn-primary btn-sm">Activar PDV</button>
+                    </form>
+                {% endif %}
+                </td>
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+        
+    </table>
+</div>
+{% endblock %}

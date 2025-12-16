@@ -1,0 +1,122 @@
+<!-- create_store.html -->
+{% extends "base.html" %}
+{% block title %}Crear Sucursal{% endblock %}
+{% block content %}
+<h2>Crear Sucursal en Mercado Pago</h2>
+<form action="/create-store" method="post" class="mb-3">
+    <div class="mb-3">
+        <label for="store_name" class="form-label">Nombre de la Sucursal</label>
+        <input type="text" class="form-control" id="store_name" name="store_name" required>
+    </div>
+    <div class="mb-3">
+        <label for="external_id" class="form-label">Número de Sucursal</label>
+        <input type="text" class="form-control" id="external_id" name="external_id" required>
+    </div>
+    <div class="mb-3">
+        <label for="cliente_id" class="form-label">Cuenta de Mercado Pago</label>
+        <select class="form-select" id="cliente_id" name="cliente_id" required>
+            {% for c in clientes %}
+                <option value="{{ c.ClienteID }}">{{ c.ClienteID }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <div class="row g-2">
+            <div class="col-md-8">
+                <input type="text" class="form-control" name="street_name" placeholder="Nombre de la calle" required>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="street_number" placeholder="Número" required>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Ubicación</label>
+        <div class="row g-2">
+            <div class="col-md-6">
+                <label for="city_name" class="form-label small">Ciudad</label>
+                <select class="form-select" name="city_name" id="city_name" required>
+                    <option value="">Seleccione una ciudad</option>
+                    {% for city in valid_cities %}
+                        <option value="{{ city }}">{{ city }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="state_name" class="form-label small">Provincia</label>
+                <select class="form-select" name="state_name" id="state_name" required>
+                    <option value="">Seleccione una provincia</option>
+                    <option value="Buenos Aires">Buenos Aires</option>
+                    <option value="Catamarca">Catamarca</option>
+                    <option value="Chaco">Chaco</option>
+                    <option value="Chubut">Chubut</option>
+                    <option value="Córdoba">Córdoba</option>
+                    <option value="Corrientes">Corrientes</option>
+                    <option value="Entre Ríos">Entre Ríos</option>
+                    <option value="Formosa">Formosa</option>
+                    <option value="Jujuy">Jujuy</option>
+                    <option value="La Pampa">La Pampa</option>
+                    <option value="La Rioja">La Rioja</option>
+                    <option value="Mendoza">Mendoza</option>
+                    <option value="Misiones">Misiones</option>
+                    <option value="Neuquén">Neuquén</option>
+                    <option value="Río Negro">Río Negro</option>
+                    <option value="Salta">Salta</option>
+                    <option value="San Juan">San Juan</option>
+                    <option value="San Luis">San Luis</option>
+                    <option value="Santa Cruz">Santa Cruz</option>
+                    <option value="Santa Fe">Santa Fe</option>
+                    <option value="Santiago del Estero">Santiago del Estero</option>
+                    <option value="Tierra del Fuego">Tierra del Fuego</option>
+                    <option value="Tucumán">Tucumán</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Coordenadas</label>
+        <div class="row g-2">
+            <div class="col">
+                <input type="number" class="form-control" name="latitude" id="latitude" placeholder="Latitud (ej: -34.603722)" step="0.000001" required>
+            </div>
+            <div class="col">
+                <input type="number" class="form-control" name="longitude" id="longitude" placeholder="Longitud (ej: -58.381592)" step="0.000001" required>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Agregar JavaScript para autocompletar coordenadas -->
+    <script>
+        // Coordenadas de ciudades importantes
+        const CITY_COORDINATES = {
+            "Moreno": {lat: -34.6425, lng: -58.7869},
+            "Avellaneda": {lat: -34.6647, lng: -58.3640},
+            "La Plata": {lat: -34.9214, lng: -57.9544},
+            "Mar del Plata": {lat: -38.0055, lng: -57.5426},
+            "Bahía Blanca": {lat: -38.7183, lng: -62.2666},
+            "Tandil": {lat: -37.3217, lng: -59.1332},
+            // Agregar más ciudades según necesites
+        };
+        
+        document.getElementById('city_name').addEventListener('change', function() {
+            const selectedCity = this.value;
+            const coords = CITY_COORDINATES[selectedCity];
+            
+            if (coords) {
+                document.getElementById('latitude').value = coords.lat;
+                document.getElementById('longitude').value = coords.lng;
+            }
+        });
+    </script>
+    <button type="submit" class="btn btn-primary">Crear</button>
+</form>
+
+{% if create_store_message %}
+<div class="alert alert-{{ 'success' if create_store_message_type == 'success' else 'danger' }}">
+    {{ create_store_message }}
+</div>
+{% endif %}
+{% endblock %}

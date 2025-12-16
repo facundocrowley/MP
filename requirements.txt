@@ -1,0 +1,4 @@
+Flask==3.1.2
+pyodbc==5.3.0
+Requests==2.32.5
+Flask_sessions

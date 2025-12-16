@@ -1,0 +1,22 @@
+<!-- create_pos.html -->
+{% extends "base.html" %}
+{% block title %}Crear Caja (POS){% endblock %}
+{% block content %}
+<h2>Crear Caja (POS)</h2>
+<form method="post" action="/create-pos-auto" class="mb-3">
+    <div class="mb-3">
+        <label for="sucursal" class="form-label">Sucursal</label>
+        <input type="text" class="form-control" id="sucursal" name="sucursal" required>
+    </div>
+    <div class="mb-3">
+        <label for="numero_caja" class="form-label">Número de Caja</label>
+        <input type="text" class="form-control" id="numero_caja" name="numero_caja" required>
+    </div>
+    <button type="submit" class="btn btn-warning">Crear Caja</button>
+</form>
+{% if create_pos_message %}
+<div class="alert alert-{{ 'success' if create_pos_message_type == 'success' else 'danger' }}">
+    {{ create_pos_message }}
+</div>
+{% endif %}
+{% endblock %}

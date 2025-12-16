@@ -1,0 +1,371 @@
+<!-- replicar_sucursal.html -->
+{% extends "base.html" %}
+{% block title %}Replicar Sucursal{% endblock %}
+{% block content %}
+<h2>Gestión de Clientes</h2>
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Cliente Web</th>
+            <th>Sucursales</th>
+            <th>Cliente ID</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.ClienteWeb }}</td>
+            <td>{{ cliente.Sucursal }}</td>
+            <td>{{ cliente.ClienteID }}</td>
+            <td>
+                <button class="btn btn-sm btn-secondary" onclick="abrirModal('{{ cliente.ClienteWeb }}', '{{ cliente.ClienteID }}')">Agregar</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="modalReplicar" tabindex="-1" aria-labelledby="modalReplicarLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalReplicarLabel">Replicar Sucursal</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formReplicar">
+            <input type="hidden" id="modalClienteWeb">
+            <input type="hidden" id="modalClienteID">
+            <div class="mb-3">
+                <label for="numeroSucursal" class="form-label">Número de Sucursal</label>
+                <input type="text" class="form-control" id="numeroSucursal" required>
+            </div>
+            <div class="mb-3">
+                <label for="nombreSucursal" class="form-label">Nombre de Sucursal</label>
+                <input type="text" class="form-control" id="nombreSucursal" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Dirección</label>
+                <div class="row g-2">
+                    <div class="col-md-8">
+                        <input type="text" class="form-control" id="streetName" placeholder="Nombre de la calle" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" id="streetNumber" placeholder="Número" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Ubicación</label>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <select class="form-select" id="cityName" required>
+    <option value="">Seleccione una ciudad</option>
+    <option value="12 De Octubre">12 De Octubre</option>
+    <option value="25 de Mayo">25 de Mayo</option>
+    <option value="4 DE noviembre">4 DE noviembre</option>
+    <option value="9 de Julio">9 de Julio</option>
+    <option value="Adela">Adela</option>
+    <option value="Adolfo Alsina">Adolfo Alsina</option>
+    <option value="Adolfo Gonzales Chaves">Adolfo Gonzales Chaves</option>
+    <option value="Aeropuerto Ezeiza">Aeropuerto Ezeiza</option>
+    <option value="Aguara">Aguara</option>
+    <option value="Aguas Verdes">Aguas Verdes</option>
+    <option value="Alagon">Alagon</option>
+    <option value="Alberti">Alberti</option>
+    <option value="Alegre">Alegre</option>
+    <option value="Alejandro Korn">Alejandro Korn</option>
+    <option value="Almirante Brown">Almirante Brown</option>
+    <option value="Alsina">Alsina</option>
+    <option value="Alto Los Cardales">Alto Los Cardales</option>
+    <option value="Amalia">Amalia</option>
+    <option value="Araujo">Araujo</option>
+    <option value="Arrecifes">Arrecifes</option>
+    <option value="Arroyo Aleli">Arroyo Aleli</option>
+    <option value="Arroyo Pareja">Arroyo Pareja</option>
+    <option value="Arturo Segui">Arturo Segui</option>
+    <option value="Arturo Vatteone">Arturo Vatteone</option>
+    <option value="Atucha">Atucha</option>
+    <option value="Avellaneda">Avellaneda</option>
+    <option value="Ayacucho">Ayacucho</option>
+    <option value="Azul">Azul</option>
+    <option value="Bahía Blanca">Bahía Blanca</option>
+    <option value="Balcarce">Balcarce</option>
+    <option value="Baradero">Baradero</option>
+    <option value="Beccar">Beccar</option>
+    <option value="Benito Juárez">Benito Juárez</option>
+    <option value="Berazategui">Berazategui</option>
+    <option value="Berisso">Berisso</option>
+    <option value="Beruti">Beruti</option>
+    <option value="Blaquier">Blaquier</option>
+    <option value="Bolívar">Bolívar</option>
+    <option value="Boulogne">Boulogne</option>
+    <option value="Bragado">Bragado</option>
+    <option value="Brandsen">Brandsen</option>
+    <option value="Cabildo">Cabildo</option>
+    <option value="Calfucura">Calfucura</option>
+    <option value="Campana">Campana</option>
+    <option value="Capitán Sarmiento">Capitán Sarmiento</option>
+    <option value="Cariló">Cariló</option>
+    <option value="Carlos Casares">Carlos Casares</option>
+    <option value="Carlos Tejedor">Carlos Tejedor</option>
+    <option value="Carmen de Areco">Carmen de Areco</option>
+    <option value="Caseros">Caseros</option>
+    <option value="Castelar">Castelar</option>
+    <option value="Castelli">Castelli</option>
+    <option value="Cañada La Rica">Cañada La Rica</option>
+    <option value="Cañuelas">Cañuelas</option>
+    <option value="Chacabuco">Chacabuco</option>
+    <option value="Chapadmalal">Chapadmalal</option>
+    <option value="Chascomús">Chascomús</option>
+    <option value="Chivilcoy">Chivilcoy</option>
+    <option value="Coliqueo">Coliqueo</option>
+    <option value="Colman">Colman</option>
+    <option value="Colón">Colón</option>
+    <option value="Coronel Dorrego">Coronel Dorrego</option>
+    <option value="Coronel Granada">Coronel Granada</option>
+    <option value="Coronel Pringles">Coronel Pringles</option>
+    <option value="Coronel Rosales">Coronel Rosales</option>
+    <option value="Coronel Suárez">Coronel Suárez</option>
+    <option value="Cuartel Iv">Cuartel Iv</option>
+    <option value="Cucha Cucha">Cucha Cucha</option>
+    <option value="Daireaux">Daireaux</option>
+    <option value="Del Viso">Del Viso</option>
+    <option value="Dolores">Dolores</option>
+    <option value="Don Torcuato">Don Torcuato</option>
+    <option value="Dos Hermanos">Dos Hermanos</option>
+    <option value="El Durazno">El Durazno</option>
+    <option value="El Espinillo">El Espinillo</option>
+    <option value="El Pino">El Pino</option>
+    <option value="El Socorro">El Socorro</option>
+    <option value="El Trio">El Trio</option>
+    <option value="Emilio Lamarca">Emilio Lamarca</option>
+    <option value="Ensenada">Ensenada</option>
+    <option value="Escobar">Escobar</option>
+    <option value="Espartillar">Espartillar</option>
+    <option value="Esteban Echeverría">Esteban Echeverría</option>
+    <option value="Exaltación de la Cruz">Exaltación de la Cruz</option>
+    <option value="Ezeiza">Ezeiza</option>
+    <option value="Flamenco">Flamenco</option>
+    <option value="Florencio Varela">Florencio Varela</option>
+    <option value="Florentino Ameghino">Florentino Ameghino</option>
+    <option value="General Alvarado">General Alvarado</option>
+    <option value="General Alvear">General Alvear</option>
+    <option value="General Arenales">General Arenales</option>
+    <option value="General Belgrano">General Belgrano</option>
+    <option value="General Daniel Cerri">General Daniel Cerri</option>
+    <option value="General Guido">General Guido</option>
+    <option value="General La Madrid">General La Madrid</option>
+    <option value="General Las Heras">General Las Heras</option>
+    <option value="General Lavalle">General Lavalle</option>
+    <option value="General Madariaga">General Madariaga</option>
+    <option value="General Paz">General Paz</option>
+    <option value="General Pinto">General Pinto</option>
+    <option value="General Pueyrredón">General Pueyrredón</option>
+    <option value="General Rodríguez">General Rodríguez</option>
+    <option value="General San Martín">General San Martín</option>
+    <option value="General Viamonte">General Viamonte</option>
+    <option value="General Villegas">General Villegas</option>
+    <option value="Guaminí">Guaminí</option>
+    <option value="Hipólito Yrigoyen">Hipólito Yrigoyen</option>
+    <option value="Hurlingham">Hurlingham</option>
+    <option value="Ituzaingó">Ituzaingó</option>
+    <option value="Jose Clemente Paz">Jose Clemente Paz</option>
+    <option value="Junín">Junín</option>
+    <option value="La Matanza">La Matanza</option>
+    <option value="La Plata">La Plata</option>
+    <option value="Lanús">Lanús</option>
+    <option value="Laprida">Laprida</option>
+    <option value="Las Flores">Las Flores</option>
+    <option value="Las Toninas">Las Toninas</option>
+    <option value="Leandro N. Alem">Leandro N. Alem</option>
+    <option value="Lincoln">Lincoln</option>
+    <option value="Lobería">Lobería</option>
+    <option value="Lobos">Lobos</option>
+    <option value="Lomas de Zamora">Lomas de Zamora</option>
+    <option value="Los Cardales">Los Cardales</option>
+    <option value="Luján">Luján</option>
+    <option value="Magdalena">Magdalena</option>
+    <option value="Maipú">Maipú</option>
+    <option value="Malvinas Argentinas">Malvinas Argentinas</option>
+    <option value="Manuel Alberti">Manuel Alberti</option>
+    <option value="Manuel B Gonnet">Manuel B Gonnet</option>
+    <option value="Mar del Plata">Mar del Plata</option>
+    <option value="Mar del Sur">Mar del Sur</option>
+    <option value="Mar del Tuyu">Mar del Tuyu</option>
+    <option value="Marcos Paz">Marcos Paz</option>
+    <option value="Mercedes">Mercedes</option>
+    <option value="Merlo">Merlo</option>
+    <option value="Miramar">Miramar</option>
+    <option value="Monte">Monte</option>
+    <option value="Monte Hermoso">Monte Hermoso</option>
+    <option value="Moreno">Moreno</option>
+    <option value="Morón">Morón</option>
+    <option value="Navarro">Navarro</option>
+    <option value="Necochea">Necochea</option>
+    <option value="Olavarría">Olavarría</option>
+    <option value="Ostende">Ostende</option>
+    <option value="Pergamino">Pergamino</option>
+    <option value="Pila">Pila</option>
+    <option value="Pilar">Pilar</option>
+    <option value="Pinamar">Pinamar</option>
+    <option value="Presidente Perón">Presidente Perón</option>
+    <option value="Quilmes">Quilmes</option>
+    <option value="Ramallo">Ramallo</option>
+    <option value="Ranchos">Ranchos</option>
+    <option value="Rauch">Rauch</option>
+    <option value="Rivadavia">Rivadavia</option>
+    <option value="Rojas">Rojas</option>
+    <option value="Roque Pérez">Roque Pérez</option>
+    <option value="Saavedra">Saavedra</option>
+    <option value="Saladillo">Saladillo</option>
+    <option value="Salliqueló">Salliqueló</option>
+    <option value="Salto">Salto</option>
+    <option value="San Andrés de Giles">San Andrés de Giles</option>
+    <option value="San Antonio de Areco">San Antonio de Areco</option>
+    <option value="San Bernardo Del Tuyu">San Bernardo Del Tuyu</option>
+    <option value="San Cayetano">San Cayetano</option>
+    <option value="San Clemente Del Tuyu">San Clemente Del Tuyu</option>
+    <option value="San Fernando">San Fernando</option>
+    <option value="San Isidro">San Isidro</option>
+    <option value="San Miguel">San Miguel</option>
+    <option value="San Nicolás">San Nicolás</option>
+    <option value="San Pedro">San Pedro</option>
+    <option value="San Vicente">San Vicente</option>
+    <option value="Suipacha">Suipacha</option>
+    <option value="Tandil">Tandil</option>
+    <option value="Tapalqué">Tapalqué</option>
+    <option value="Tigre">Tigre</option>
+    <option value="Tordillo">Tordillo</option>
+    <option value="Tornquist">Tornquist</option>
+    <option value="Trenque Lauquen">Trenque Lauquen</option>
+    <option value="Tres Arroyos">Tres Arroyos</option>
+    <option value="Tres Lomas">Tres Lomas</option>
+    <option value="Tres de febrero">Tres de febrero</option>
+    <option value="Vicente López">Vicente López</option>
+    <option value="Villa Gesell">Villa Gesell</option>
+    <option value="Villarino">Villarino</option>
+    <option value="Zárate">Zárate</option>
+</select>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" id="stateName" required>
+                            <option value="">Seleccione una provincia</option>
+                            <option value="Buenos Aires">Buenos Aires</option>
+                            <option value="Catamarca">Catamarca</option>
+                            <option value="Chaco">Chaco</option>
+                            <option value="Chubut">Chubut</option>
+                            <option value="Córdoba">Córdoba</option>
+                            <option value="Corrientes">Corrientes</option>
+                            <option value="Entre Ríos">Entre Ríos</option>
+                            <option value="Formosa">Formosa</option>
+                            <option value="Jujuy">Jujuy</option>
+                            <option value="La Pampa">La Pampa</option>
+                            <option value="La Rioja">La Rioja</option>
+                            <option value="Mendoza">Mendoza</option>
+                            <option value="Misiones">Misiones</option>
+                            <option value="Neuquén">Neuquén</option>
+                            <option value="Río Negro">Río Negro</option>
+                            <option value="Salta">Salta</option>
+                            <option value="San Juan">San Juan</option>
+                            <option value="San Luis">San Luis</option>
+                            <option value="Santa Cruz">Santa Cruz</option>
+                            <option value="Santa Fe">Santa Fe</option>
+                            <option value="Santiago del Estero">Santiago del Estero</option>
+                            <option value="Tierra del Fuego">Tierra del Fuego</option>
+                            <option value="Tucumán">Tucumán</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Coordenadas</label>
+                <div class="row g-2">
+                    <div class="col">
+                        <input type="number" class="form-control" id="latitude" placeholder="Latitud" step="0.000001" required>
+                    </div>
+                    <div class="col">
+                        <input type="number" class="form-control" id="longitude" placeholder="Longitud" step="0.000001" required>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" style="display:none"></button> <!-- Para que ENTER funcione -->
+        </form>
+        </form>
+        <div id="mensajeModal" class="mt-2"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="guardarSucursal()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const modal = new bootstrap.Modal(document.getElementById('modalReplicar'));
+
+    function abrirModal(clienteWeb, clienteID) {
+        document.getElementById('modalClienteWeb').value = clienteWeb;
+        document.getElementById('modalClienteID').value = clienteID;
+        document.getElementById('mensajeModal').innerHTML = '';
+        document.getElementById('formReplicar').reset();
+        modal.show();
+    }
+
+    document.getElementById('formReplicar').addEventListener('submit', function(event) {
+        event.preventDefault();
+        guardarSucursal();
+    });
+
+    async function guardarSucursal() {
+        const clienteWeb = document.getElementById('modalClienteWeb').value;
+        const clienteID = document.getElementById('modalClienteID').value;
+        const numeroSucursal = document.getElementById('numeroSucursal').value;
+        const nombreSucursal = document.getElementById('nombreSucursal').value;
+        const streetName = document.getElementById('streetName').value;
+        const streetNumber = document.getElementById('streetNumber').value;
+        const cityName = document.getElementById('cityName').value;
+        const stateName = document.getElementById('stateName').value;
+        const latitude = document.getElementById('latitude').value;
+        const longitude = document.getElementById('longitude').value;
+        
+        const mensaje = document.getElementById('mensajeModal');
+
+        try {
+            const response = await fetch('/replicar-sucursal', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    clienteWeb, 
+                    clienteID, 
+                    numeroSucursal, 
+                    nombreSucursal,
+                    streetName,
+                    streetNumber,
+                    cityName,
+                    stateName,
+                    latitude,
+                    longitude
+                })
+            });
+
+            const result = await response.json();
+            mensaje.className = 'mt-2 alert ' + (response.ok ? 'alert-success' : 'alert-danger');
+            mensaje.innerText = result.message;
+            if (response.ok) {
+                setTimeout(() => location.reload(), 2000);
+            }
+        } catch (err) {
+            mensaje.className = 'mt-2 alert alert-danger';
+            mensaje.innerText = 'Error inesperado al replicar sucursal.';
+        }
+    }
+</script>
+{% endblock %}

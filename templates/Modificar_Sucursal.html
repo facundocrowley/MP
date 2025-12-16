@@ -1,0 +1,106 @@
+<!-- enlistar_sucursales.html -->
+{% extends "base.html" %}
+{% block title %}Sucursales Habilitadas{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card p-4">
+        <h3 class="mb-4 text-center">Modificar Sucursal Existente</h3>
+
+        <form method="POST" action="/modificar-sucursal">
+            <div class="mb-3">
+                <label for="cliente_id" class="form-label">Seleccionar Cuenta (ClienteID)</label>
+                <select class="form-select" id="cliente_id" name="cliente_id" required>
+                    {% for c in clientes %}
+                        <option value="{{ c.ClienteID }}">{{ c.ClienteID }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Select de Sucursal, dinámico por ClienteID -->
+            <div class="mb-3">
+                <label for="store_id" class="form-label">Sucursal (External ID)</label>
+                <select class="form-select" id="store_id" name="store_id" required>
+                <option value="">Seleccione un ClienteID primero</option>
+                </select>
+            </div>
+  
+
+            <div class="mb-3">
+                <label for="store_name" class="form-label">Nuevo Nombre de la Sucursal</label>
+                <input type="text" class="form-control" id="store_name" name="store_name">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Dirección</label>
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="street_name" placeholder="Calle">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" name="street_number" placeholder="N°">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" name="city_name" placeholder="Ciudad">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" name="state_name" placeholder="Provincia">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Coordenadas</label>
+                <div class="row g-2">
+                    <div class="col">
+                        <input type="text" class="form-control" name="latitude" placeholder="Latitud">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" name="longitude" placeholder="Longitud">
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Actualizar Sucursal</button>
+            </div>
+        </form>
+
+        {% if message %}
+            <div class="alert alert-{{ message_type }} mt-3" role="alert">
+                {{ message }}
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const clienteSelect = document.getElementById("cliente_id");
+        const sucursalSelect = document.getElementById("store_id");
+
+
+        clienteSelect.addEventListener("change", function () {
+            const clienteId = clienteSelect.value;
+
+            // Vaciar el select actual
+            sucursalSelect.innerHTML = '<option selected>Seleccione una sucursal</option>';
+
+            if (clienteId) {
+                fetch(`/api/sucursales-por-cliente?cliente_id=${clienteId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(sucursal => {
+                            const option = document.createElement("option");
+                            option.value = sucursal.external_id;
+                            option.textContent = sucursal.external_id;
+                            sucursalSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Error al cargar sucursales:", error);
+                    });
+            }
+        });
+    });
+</script>

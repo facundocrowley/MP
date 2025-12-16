@@ -1,0 +1,34 @@
+<!-- list_pos.html -->
+{% extends "base.html" %}
+{% block title %}Listar Cajas{% endblock %}
+{% block content %}
+<h2>Listar Cajas (POS)</h2>
+<form method="post" action="/list-pos" class="mb-4">
+    <div class="mb-3">
+        <label for="sucursal" class="form-label">Sucursal</label>
+        <input type="text" class="form-control" id="sucursal" name="sucursal" required>
+    </div>
+    <button type="submit" class="btn btn-dark">Listar</button>
+</form>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>QR</th>
+            <th>Descargar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pos in pos_list %}
+        <tr>
+            <td>{{ pos.name }}</td>
+            <td><img src="{{ pos.qr_image_url }}" alt="QR de {{ pos.name }}" width="100"></td>
+            <td><a href="{{ pos.template_document }}" class="btn btn-sm btn-outline-info" target="_blank">PDF</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% if message %}
+<div class="alert alert-info">{{ message }}</div>
+{% endif %}
+{% endblock %}

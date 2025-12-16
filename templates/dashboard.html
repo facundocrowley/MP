@@ -1,0 +1,18 @@
+<!-- dashboard.html -->
+{% extends "base.html" %}
+{% block title %}Panel Principal{% endblock %}
+{% block content %}
+<h2>Panel de Control</h2>
+<div class="list-group">
+    <a href="/generate-tokens" class="list-group-item list-group-item-action">Generar Tokens</a>
+    <a href="/crear-sucursal" class="list-group-item list-group-item-action">Crear Sucursal</a>
+    
+    <a href="/replicar-sucursal" class="list-group-item list-group-item-action">Replicar Sucursal</a>
+    <a href="/crear-pos" class="list-group-item list-group-item-action">Crear Caja (POS)</a>
+    <a href="/listar-pos" class="list-group-item list-group-item-action">Listar Cajas (POS)</a>
+    <a href="/listar-sucursales" class="list-group-item list-group-item-action">Ver Sucursales Habilitadas</a>
+    <a href="/listar-point" class="list-group-item list-group-item-action">Dispositivos POINT</a>
+    
+   
+</div>
+{% endblock %}

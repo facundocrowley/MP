@@ -1,0 +1,109 @@
+<!-- enlistar_sucursales.html -->
+{% extends "base.html" %}
+{% block title %}Sucursales Habilitadas{% endblock %}
+{% block content %}
+<h2>Sucursales Habilitadas en Mercado Pago</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Sucursal</th>
+            <th>Nombre</th>
+            <th>ID</th>
+            <th>ClienteID</th>
+            <th>Acción</th>
+
+                        
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sucursales %}
+        <tr>
+            <td>{{ s.external_id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.id }}</td>
+            <td>{{ s.cliente_id }}</td>
+            <td>
+                <button class="btn btn-sm btn-secondary" 
+                        disabled 
+                        data-bs-toggle="modal" 
+                        data-bs-target="#editarSucursalModal"
+                        data-clienteid="{{ s.cliente_id }}"
+                        data-externalid="{{ s.external_id }}"
+                        data-name="{{ s.name }}"
+                        data-id="{{ s.id }}">
+                  Modificar
+                </button>
+              </td>
+
+                        
+        </tr>
+        {% endfor %}
+        
+    </tbody>
+</table>
+{% if message %}
+<div class="alert alert-warning">{{ message }}</div>
+{% endif %}
+
+<!-- Modal para editar sucursal -->
+<div class="modal fade" id="editarSucursalModal" tabindex="-1" aria-labelledby="editarSucursalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form method="POST" action="/actualizar-sucursal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Modificar Sucursal</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="cliente_id" id="modal_cliente_id">
+            <input type="hidden" name="external_id" id="modal_external_id">
+  
+            <div class="mb-3">
+              <label>Nombre</label>
+              <input type="text" class="form-control" name="name" id="modal_name">
+            </div>
+            <div class="mb-3">
+              <label>Calle</label>
+              <input type="text" class="form-control" name="street_name">
+            </div>
+            <div class="mb-3">
+              <label>Número</label>
+              <input type="text" class="form-control" name="street_number">
+            </div>
+            <div class="mb-3">
+              <label>Ciudad</label>
+              <input type="text" class="form-control" name="city_name">
+            </div>
+            <div class="mb-3">
+              <label>Provincia</label>
+              <input type="text" class="form-control" name="state_name">
+            </div>
+            <div class="mb-3">
+              <label>Latitud</label>
+              <input type="text" class="form-control" name="latitude">
+            </div>
+            <div class="mb-3">
+              <label>Longitud</label>
+              <input type="text" class="form-control" name="longitude">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Guardar Cambios</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <script>
+    const modal = document.getElementById('editarSucursalModal');
+    modal.addEventListener('show.bs.modal', function (event) {
+      const button = event.relatedTarget;
+      document.getElementById('modal_cliente_id').value = button.getAttribute('data-clienteid');
+      document.getElementById('modal_external_id').value = button.getAttribute('data-externalid');
+      document.getElementById('modal_name').value = button.getAttribute('data-name');
+    });
+  </script>
+  
+
+{% endblock %}

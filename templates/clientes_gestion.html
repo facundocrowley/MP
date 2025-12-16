@@ -1,0 +1,96 @@
+<!-- clientes_gestion.html -->
+<hr class="my-5">
+<h2>Gestión de Clientes</h2>
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Cliente Web</th>
+            <th>Sucursales</th>
+            <th>Cliente ID</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.ClienteWeb }}</td>
+            <td>{{ cliente.Sucursal }}</td>
+            <td>{{ cliente.ClienteID }}</td>
+            <td>
+                <button class="btn btn-sm btn-secondary" onclick="abrirModal('{{ cliente.ClienteWeb }}', '{{ cliente.ClienteID }}')">Agregar</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="modalReplicar" tabindex="-1" aria-labelledby="modalReplicarLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalReplicarLabel">Replicar Sucursal</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formReplicar">
+            <input type="hidden" id="modalClienteWeb">
+            <input type="hidden" id="modalClienteID">
+            <div class="mb-3">
+                <label for="numeroSucursal" class="form-label">Número de Sucursal</label>
+                <input type="text" class="form-control" id="numeroSucursal" required>
+            </div>
+            <div class="mb-3">
+                <label for="nombreSucursal" class="form-label">Nombre de Sucursal</label>
+                <input type="text" class="form-control" id="nombreSucursal" required>
+            </div>
+        </form>
+        <div id="mensajeModal" class="mt-2"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="guardarSucursal()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const modal = new bootstrap.Modal(document.getElementById('modalReplicar'));
+
+    function abrirModal(clienteWeb, clienteID) {
+        document.getElementById('modalClienteWeb').value = clienteWeb;
+        document.getElementById('modalClienteID').value = clienteID;
+        document.getElementById('mensajeModal').innerHTML = '';
+        document.getElementById('formReplicar').reset();
+        modal.show();
+    }
+
+    async function guardarSucursal() {
+        const clienteWeb = document.getElementById('modalClienteWeb').value;
+        const clienteID = document.getElementById('modalClienteID').value;
+        const numeroSucursal = document.getElementById('numeroSucursal').value;
+        const nombreSucursal = document.getElementById('nombreSucursal').value;
+        const mensaje = document.getElementById('mensajeModal');
+
+        try {
+            const response = await fetch('/replicar-sucursal', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ clienteWeb, clienteID, numeroSucursal, nombreSucursal })
+            });
+
+            const result = await response.json();
+            mensaje.className = 'mt-2 alert ' + (response.ok ? 'alert-success' : 'alert-danger');
+            mensaje.innerText = result.message;
+            if (response.ok) {
+                setTimeout(() => modal.hide(), 2000);
+            }
+        } catch (err) {
+            mensaje.className = 'mt-2 alert alert-danger';
+            mensaje.innerText = 'Error inesperado al replicar sucursal.';
+        }
+    }
+</script>
+{% endblock %}
